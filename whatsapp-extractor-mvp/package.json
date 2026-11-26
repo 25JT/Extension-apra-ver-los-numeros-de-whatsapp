@@ -1,0 +1,12 @@
+{
+  "name": "whatsapp-group-extractor-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prepare:vendor": "node scripts/copy-xlsx.mjs"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {}
+}

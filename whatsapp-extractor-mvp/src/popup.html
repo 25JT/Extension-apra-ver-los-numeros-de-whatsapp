@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WhatsApp Group Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark">W</div>
+      <div>
+        <h1>Extractor de grupos WhatsApp</h1>
+        <p>Exportación local y organizada por grupo</p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button id="scan" class="primary">Detectar grupos</button>
+      <button id="toggleAll" class="secondary" disabled>Seleccionar todos</button>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="search" placeholder="Filtrar grupos por nombre..." autocomplete="off">
+    </div>
+
+    <div class="meta">
+      <span id="count">0 grupos detectados</span>
+      <span id="selected">0 seleccionados</span>
+    </div>
+
+    <section id="groups" class="groups">
+      <p class="empty">Buscando sesión de WhatsApp Web...</p>
+    </section>
+
+    <div class="options">
+      <label class="check">
+        <input type="checkbox" id="dedupe" checked>
+        Consolidar números repetidos en la hoja “Todos”
+      </label>
+      <label class="check">
+        <input type="checkbox" id="resolveHiddenLids" checked>
+        Resolver IDs ocultos (@lid) usando mapeos locales e interfaz del grupo
+      </label>
+      <label class="check">
+        <input type="checkbox" id="includeWithoutPhone" checked>
+        Incluir miembros sin número visible (contactos guardados / IDs ocultos)
+      </label>
+    </div>
+
+    <button id="export" class="export" disabled>Exportar selección a Excel</button>
+    <p id="status" class="status" role="status"></p>
+    <footer>Versión 0.2</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

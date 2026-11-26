@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Group Extractor - Personal",
+  "version": "0.2.0",
+  "description": "Selecciona grupos visibles en WhatsApp Web y exporta participantes a Excel.",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "WhatsApp Group Extractor"
+  },
+  "content_scripts": [{
+    "matches": ["https://web.whatsapp.com/*"],
+    "js": ["vendor/xlsx.full.min.js", "src/content.js"],
+    "run_at": "document_idle"
+  }]
+}
